@@ -1,0 +1,163 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Clickbait Fake News Detector Configuration",
+  "type": "object",
+  "required": ["llm", "analysis", "scoring", "patterns", "output", "logging", "hooks", "features"],
+  "properties": {
+    "llm": {
+      "type": "object",
+      "required": ["provider", "apiKey", "model", "temperature", "maxTokens", "timeoutMs", "maxRetries", "retryDelayMs", "maxTokensPerRun", "rateLimitPerMinute", "circuitBreakerThreshold", "circuitBreakerResetMs", "embeddingModel", "embeddingDimensions"],
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": ["openai", "anthropic", "none"]
+        },
+        "apiKey": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        },
+        "temperature": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "maxTokens": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128000
+        },
+        "timeoutMs": {
+          "type": "integer",
+          "minimum": 1000
+        },
+        "maxRetries": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "retryDelayMs": {
+          "type": "integer",
+          "minimum": 100
+        },
+        "maxTokensPerRun": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Maximum total LLM tokens consumed during a single analysis run. 0 = unlimited."
+        },
+        "rateLimitPerMinute": { "type": "integer", "minimum": 0 },
+        "circuitBreakerThreshold": { "type": "integer", "minimum": 0 },
+        "circuitBreakerResetMs": { "type": "integer", "minimum": 0 },
+        "embeddingModel": { "type": "string" },
+        "embeddingDimensions": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "analysis": {
+      "type": "object",
+      "required": ["enableClickbaitDetection", "enableFakeNewsDetection", "enableSourceCredibility", "enableSentimentAnalysis", "enableFactChecking", "parallelAgents", "minHeadlineLength", "maxHeadlineLength", "minBodyLength", "maxBodyLength"],
+      "properties": {
+        "enableClickbaitDetection": { "type": "boolean" },
+        "enableFakeNewsDetection": { "type": "boolean" },
+        "enableSourceCredibility": { "type": "boolean" },
+        "enableSentimentAnalysis": { "type": "boolean" },
+        "enableFactChecking": { "type": "boolean" },
+        "parallelAgents": { "type": "boolean" },
+        "minHeadlineLength": { "type": "integer", "minimum": 0 },
+        "maxHeadlineLength": { "type": "integer", "minimum": 1 },
+        "minBodyLength": { "type": "integer", "minimum": 0 },
+        "maxBodyLength": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "scoring": {
+      "type": "object",
+      "required": ["weights", "thresholds", "confidenceInterval"],
+      "properties": {
+        "weights": {
+          "type": "object",
+          "required": ["clickbait", "fakeNews", "sourceCredibility", "sentiment", "factCheck"],
+          "properties": {
+            "clickbait": { "type": "number", "minimum": 0, "maximum": 1 },
+            "fakeNews": { "type": "number", "minimum": 0, "maximum": 1 },
+            "sourceCredibility": { "type": "number", "minimum": 0, "maximum": 1 },
+            "sentiment": { "type": "number", "minimum": 0, "maximum": 1 },
+            "factCheck": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "thresholds": {
+          "type": "object",
+          "required": ["safe", "suspicious", "likelyClickbait", "likelyFakeNews"],
+          "properties": {
+            "safe": { "type": "number", "minimum": 0, "maximum": 1 },
+            "suspicious": { "type": "number", "minimum": 0, "maximum": 1 },
+            "likelyClickbait": { "type": "number", "minimum": 0, "maximum": 1 },
+            "likelyFakeNews": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        },
+        "confidenceInterval": { "type": "number", "minimum": 0, "maximum": 0.5 }
+      }
+    },
+    "patterns": {
+      "type": "object",
+      "required": ["clickbaitPatternsFile", "fakeNewsIndicatorsFile", "credibilitySourcesFile", "customPatterns"],
+      "properties": {
+        "clickbaitPatternsFile": { "type": "string" },
+        "fakeNewsIndicatorsFile": { "type": "string" },
+        "credibilitySourcesFile": { "type": "string" },
+        "customPatterns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["pattern", "category", "severity"],
+            "properties": {
+              "pattern": { "type": "string" },
+              "category": { "type": "string" },
+              "severity": { "type": "string", "enum": ["low", "medium", "high"] }
+            }
+          }
+        }
+      }
+    },
+    "output": {
+      "type": "object",
+      "required": ["format", "includeEvidence", "includeRecommendations", "includeAgentDetails", "prettyPrint"],
+      "properties": {
+        "format": { "type": "string", "enum": ["json", "text", "both"] },
+        "includeEvidence": { "type": "boolean" },
+        "includeRecommendations": { "type": "boolean" },
+        "includeAgentDetails": { "type": "boolean" },
+        "prettyPrint": { "type": "boolean" }
+      }
+    },
+    "logging": {
+      "type": "object",
+      "required": ["level", "format", "output"],
+      "properties": {
+        "level": { "type": "string", "enum": ["debug", "info", "warn", "error"] },
+        "format": { "type": "string", "enum": ["json", "text"] },
+        "output": { "type": "string", "enum": ["console", "file"] }
+      }
+    },
+    "hooks": {
+      "type": "object",
+      "required": ["enablePreAnalysis", "enablePostAnalysis", "enableErrorHandler"],
+      "properties": {
+        "enablePreAnalysis": { "type": "boolean" },
+        "enablePostAnalysis": { "type": "boolean" },
+        "enableErrorHandler": { "type": "boolean" }
+      }
+    },
+    "features": {
+      "type": "object",
+      "required": ["urlFetching", "parallelProcessing", "caching", "cacheTtlMs", "cacheBackend", "cacheDir"],
+      "properties": {
+        "urlFetching": { "type": "boolean" },
+        "parallelProcessing": { "type": "boolean" },
+        "caching": { "type": "boolean" },
+        "cacheTtlMs": { "type": "integer", "minimum": 0 },
+        "cacheBackend": { "type": "string", "enum": ["memory", "file"] },
+        "cacheDir": { "type": "string" }
+      }
+    }
+  }
+}

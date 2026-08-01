@@ -1,0 +1,48 @@
+{
+  "name": "clickbait-fake-news-detector",
+  "version": "1.0.0",
+  "description": "Production-grade skill for detecting clickbait and fake news in news articles using multi-agent analysis, pattern matching, and LLM-based verification.",
+  "type": "module",
+  "main": "dist/scripts/analyze.js",
+  "bin": {
+    "cfnd": "dist/scripts/analyze.js"
+  },
+  "scripts": {
+    "build": "tsc && node scripts/copy-assets.mjs",
+    "start": "node dist/scripts/analyze.js",
+    "dev": "tsx scripts/analyze.ts",
+    "seed": "tsx scripts/seed.ts",
+    "ingest": "tsx scripts/ingest.ts",
+    "setup": "tsx scripts/setup.ts",
+    "metrics": "tsx scripts/metrics-server.ts",
+    "metrics:build": "node dist/scripts/metrics-server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test evals/config.test.ts evals/pattern-matcher.test.ts evals/scoring-engine.test.ts evals/text-processor.test.ts evals/source-registry.test.ts evals/token-budget.test.ts evals/tools.test.ts evals/schema-validator.test.ts evals/pipeline.test.ts evals/research-features.test.ts evals/result-cache.test.ts evals/metrics.test.ts evals/rate-limiter.test.ts evals/language-detector.test.ts evals/production-features.test.ts evals/eval-corpus.test.ts",
+    "test:build": "node --test dist/evals/"
+  },
+  "keywords": [
+    "clickbait",
+    "fake-news",
+    "misinformation",
+    "disinformation",
+    "media-literacy",
+    "fact-checking",
+    "news-analysis",
+    "ai-agent",
+    "skill"
+  ],
+  "author": "Clickbait Detector Contributors",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.19.0"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "@types/node": "^22.10.1"
+  }
+}

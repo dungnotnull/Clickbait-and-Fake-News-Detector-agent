@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Article Input",
+  "description": "Input schema for a news article to be analyzed for clickbait and fake news",
+  "type": "object",
+  "required": ["headline"],
+  "properties": {
+    "headline": {
+      "type": "string",
+      "description": "The article headline or title",
+      "minLength": 1
+    },
+    "body": {
+      "type": "string",
+      "description": "The full article body text"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "The source URL of the article"
+    },
+    "sourceDomain": {
+      "type": "string",
+      "description": "The domain of the source website (e.g., example.com)"
+    },
+    "author": {
+      "type": "string",
+      "description": "The article author name"
+    },
+    "publishedDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Publication date in ISO 8601 format"
+    },
+    "category": {
+      "type": "string",
+      "description": "Article category (e.g., politics, entertainment, health)",
+      "enum": [
+        "politics", "entertainment", "health", "science", "technology",
+        "business", "sports", "world", "local", "opinion", "other"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "description": "ISO 639-1 language code",
+      "default": "en"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional metadata key-value pairs",
+      "additionalProperties": true
+    }
+  }
+}

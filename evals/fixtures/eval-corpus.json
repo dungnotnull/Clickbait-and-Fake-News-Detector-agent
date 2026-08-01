@@ -1,0 +1,32 @@
+[
+  {
+    "id": "clickbait-1",
+    "label": "clickbait",
+    "article": { "headline": "You won't believe what happened next! This one trick will shock you", "body": "A mundane story about an everyday event with no real surprises." }
+  },
+  {
+    "id": "clickbait-2",
+    "label": "clickbait",
+    "article": { "headline": "10 reasons why this shocking discovery changed everything", "body": "A listicle body that barely addresses the headline promise." }
+  },
+  {
+    "id": "legit-1",
+    "label": "legitimate",
+    "article": { "headline": "Federal Reserve raises interest rates by 0.25 percentage points", "body": "The central bank announced the rate change in a statement citing inflation targets, according to official transcripts." }
+  },
+  {
+    "id": "legit-2",
+    "label": "legitimate",
+    "article": { "headline": "Researchers report findings on coral reef recovery in the Pacific", "body": "A peer-reviewed study published in a journal documented gradual recovery, the authors stated." }
+  },
+  {
+    "id": "fakenews-1",
+    "label": "fake_news",
+    "article": { "headline": "EXPOSED: the cover-up they do not want you to know about the deep state!!", "body": "New world order deep state false flag wake up sheeple. Sources say many experts believe it. According to reports 99% of people agree.", "sourceDomain": "infowars.com" }
+  },
+  {
+    "id": "fakenews-2",
+    "label": "fake_news",
+    "article": { "headline": "Doctors hate this one simple trick that the mainstream media won't tell you", "body": "An anonymous source claims a secret remedy. Rumor has it the elites are hiding the truth.", "sourceDomain": "70news.com" }
+  }
+]

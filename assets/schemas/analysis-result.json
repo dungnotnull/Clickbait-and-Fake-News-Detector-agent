@@ -1,0 +1,130 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Analysis Result",
+  "description": "Output schema for clickbait and fake news analysis results",
+  "type": "object",
+  "required": ["article", "overallScore", "riskLevel", "classification", "timestamp", "agents"],
+  "properties": {
+    "article": {
+      "type": "object",
+      "required": ["headline"],
+      "properties": {
+        "headline": { "type": "string" },
+        "url": { "type": "string" },
+        "sourceDomain": { "type": "string" },
+        "author": { "type": "string" }
+      }
+    },
+    "overallScore": {
+      "type": "number",
+      "description": "Combined risk score from 0 (safe) to 1 (dangerous)",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Confidence in the overall score from 0 to 1",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "confidenceInterval": {
+      "type": "object",
+      "description": "Confidence interval around the overall score",
+      "properties": {
+        "lower": { "type": "number", "minimum": 0, "maximum": 1 },
+        "upper": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "required": ["lower", "upper"]
+    },
+    "riskLevel": {
+      "type": "string",
+      "enum": ["safe", "suspicious", "likely_clickbait", "likely_fake_news", "dangerous"]
+    },
+    "classification": {
+      "type": "string",
+      "enum": ["legitimate", "clickbait", "fake_news", "clickbait_and_fake_news", "uncertain"]
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "agents": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "score", "confidence", "findings"],
+        "properties": {
+          "name": { "type": "string" },
+          "score": { "type": "number", "minimum": 0, "maximum": 1 },
+          "confidence": { "type": "number", "minimum": 0, "maximum": 1 },
+          "weight": { "type": "number", "minimum": 0, "maximum": 1 },
+          "findings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["category", "description", "severity"],
+              "properties": {
+                "category": { "type": "string" },
+                "description": { "type": "string" },
+                "severity": { "type": "string", "enum": ["low", "medium", "high"] },
+                "evidence": { "type": "string" },
+                "location": {
+                  "type": "object",
+                  "properties": {
+                    "start": { "type": "integer" },
+                    "end": { "type": "integer" }
+                  }
+                }
+              }
+            }
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["agent", "finding"],
+        "properties": {
+          "agent": { "type": "string" },
+          "finding": { "type": "string" },
+          "detail": { "type": "string" }
+        }
+      }
+    },
+    "recommendations": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "analysisMode": {
+      "type": "string",
+      "enum": ["full", "pattern_only", "llm_only", "degraded"]
+    },
+    "processingTimeMs": { "type": "number" },
+    "tokenUsage": {
+      "type": "object",
+      "description": "Cumulative LLM token usage for the analysis run",
+      "properties": {
+        "totalTokens": { "type": "integer", "minimum": 0 },
+        "budget": { "type": "integer", "minimum": 0 },
+        "remaining": { "type": "number", "minimum": 0 },
+        "exhausted": { "type": "boolean" }
+      },
+      "required": ["totalTokens", "budget", "exhausted"]
+    },
+    "toolsAvailable": {
+      "type": "array",
+      "description": "Names of tools registered in the tool registry at analysis time",
+      "items": { "type": "string" }
+    },
+    "fromCache": {
+      "type": "boolean",
+      "description": "True if the result was served from the result cache"
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+    "llm":  {
+                "provider":  "none",
+                "apiKey":  "",
+                "model":  "gpt-4o",
+                "temperature":  0.3,
+                "maxTokens":  4096,
+                "timeoutMs":  30000,
+                "maxRetries":  3,
+                "retryDelayMs":  1000,
+                "maxTokensPerRun":  0
+            },
+    "analysis":  {
+                     "enableClickbaitDetection":  true,
+                     "enableFakeNewsDetection":  true,
+                     "enableSourceCredibility":  true,
+                     "enableSentimentAnalysis":  true,
+                     "enableFactChecking":  true,
+                     "parallelAgents":  true,
+                     "minHeadlineLength":  5,
+                     "maxHeadlineLength":  300,
+                     "minBodyLength":  0,
+                     "maxBodyLength":  50000
+                 },
+    "scoring":  {
+                    "weights":  {
+                                    "clickbait":  0.5,
+                                    "fakeNews":  0.6,
+                                    "sourceCredibility":  0,
+                                    "sentiment":  0,
+                                    "factCheck":  0
+                                },
+                    "thresholds":  {
+                                       "safe":  0.2,
+                                       "suspicious":  0.4,
+                                       "likelyClickbait":  0.6,
+                                       "likelyFakeNews":  0.75
+                                   },
+                    "confidenceInterval":  0.05
+                },
+    "patterns":  {
+                     "clickbaitPatternsFile":  "",
+                     "fakeNewsIndicatorsFile":  "",
+                     "credibilitySourcesFile":  "",
+                     "customPatterns":  [
+
+                                        ]
+                 },
+    "output":  {
+                   "format":  "json",
+                   "includeEvidence":  true,
+                   "includeRecommendations":  true,
+                   "includeAgentDetails":  true,
+                   "prettyPrint":  true
+               },
+    "logging":  {
+                    "level":  "info",
+                    "format":  "json",
+                    "output":  "console"
+                },
+    "hooks":  {
+                  "enablePreAnalysis":  true,
+                  "enablePostAnalysis":  true,
+                  "enableErrorHandler":  true
+              },
+    "features":  {
+                     "urlFetching":  true,
+                     "parallelProcessing":  true,
+                     "caching":  false,
+                     "cacheTtlMs":  3600000
+                 }
+}
